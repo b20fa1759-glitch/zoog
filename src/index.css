@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  /* Монгол хөх (тэнгэр, хадаг) + жижиг улаан онцлох өнгө */
+  --color-brand-50: #eef3fb;
+  --color-brand-100: #dbe4f5;
+  --color-brand-500: #2f54b3;
+  --color-brand-600: #1e3a8a;
+  --color-brand-700: #172d6b;
+  --color-accent-600: #b91c1c;
+  --color-page: #f7f6f2;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  @apply bg-page text-slate-800 antialiased;
+}
+
+/* Дахин ашиглагдах товч, оролтын загварууд (Tailwind v4 @utility) */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white hover:bg-brand-700;
+}
+@utility btn-secondary {
+  @apply btn border border-stone-300 bg-white text-stone-800 hover:bg-stone-100;
+}
+@utility btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-700;
+}
+@utility input {
+  @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
+}
+@utility label {
+  @apply mb-1 block text-sm font-medium text-stone-700;
+}
+@utility field-error {
+  @apply mt-1 text-xs text-red-600;
+}
+@utility card {
+  @apply rounded-xl border border-stone-200 bg-white;
+}
+
+/* Leaflet газрын зураг header-ийн дээр гарахаас сэргийлнэ */
+.leaflet-container {
+  z-index: 0;
+}
